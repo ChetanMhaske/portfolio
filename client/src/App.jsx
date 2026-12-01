@@ -1,11 +1,16 @@
 import React from 'react';
-import {BrowserRouter,Routes,Route} from
+import {BrowserRouter,Routes,Route} from 'react-router'
 import './App.css';
+import Navbar from './components/Navbar';
+
 const App = () => {
   return (
-    <div>
-      
-    </div>
+
+    <BrowserRouter>
+      <Navbar />
+      <p></p>
+    </BrowserRouter>
+
   )
 }
 
