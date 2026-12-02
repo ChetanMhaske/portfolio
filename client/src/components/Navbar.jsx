@@ -6,6 +6,7 @@ import Profile from './Navbar/Profile'
 import Skills from './Navbar/Skills'
 
 import './Navbar/Navbar.css'
+import hamburgerIcon from '../assets/hamburgerrr.jpg'
 
 const Navbar = () => {
 
@@ -17,10 +18,10 @@ const Navbar = () => {
 
 
     return (
-        <header className='main'>
+        <header className={`main ${isOpen ? 'open' : ''}`}>
             
             <button className="menu-btn" onClick={toggleMenu}>
-                <img src="../.././assets/hamburger.jpg" className='image' alt="" />
+                <img src={hamburgerIcon} className='image' alt="" />
             </button>
 
             <section></section>
