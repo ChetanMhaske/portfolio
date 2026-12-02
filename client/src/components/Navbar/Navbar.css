@@ -31,8 +31,8 @@
     margin-left: auto;
     margin-right: 30px;
 
-    border: 2px solid rgb(146, 134, 66);
-    border-radius: 2rem;
+    border: 2px solid rgb(146, 127, 66);
+    border-radius: 0.55rem;
     padding: 4px 12px;
 }
 .profile p{
@@ -55,7 +55,10 @@
 
 
 
-
+.about, .projects, .skills, .contact, .profile {
+    text-decoration: none;
+    color: inherit;
+}
 
 
 
@@ -142,7 +145,7 @@
         margin-left: auto;
         margin-right: 10px;
     }
-    .about,
+    /* .about,
     .projects,
     .skills,
     .contact{
@@ -151,7 +154,18 @@
         flex-basis: 100%;
         text-align: center;
         margin-left: 0;
+    } */
+    .main .about,
+    .main .projects,
+    .main .skills,
+    .main .contact {
+        display: none;
+        order: 3;
+        flex-basis: 100%;
+        text-align: center;
+        margin-left: 0;
     }
+
 
 
     .main.open .about,

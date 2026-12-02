@@ -1,10 +1,8 @@
 
-import './Navbar.css';
-
 const About = () => {
 
     return (
-        <section className='about'>
+        <section className='abt'>
             <p>ABOUT</p>
         </section>
     )

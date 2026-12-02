@@ -1,4 +1,3 @@
-import './Navbar.css';
 
 
 const Skills = () => {
