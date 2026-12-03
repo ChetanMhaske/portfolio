@@ -1,55 +1,89 @@
-import { useState } from 'react'
+import { Suspense, useState, useRef, lazy, useEffect } from 'react'
 import { NavLink } from 'react-router'
+import { ChevronDown } from 'lucide-react'
+
 // import About from './Navbar/About'
 // import Contact from './Navbar/Contact'
 // import Projects from './Navbar/Projects'
 // import Profile from './Navbar/Profile'
 // import Skills from './Navbar/Skills'
 
-import './Navbar/Navbar.css'
+import './CSS/Navbar.css'
 import hamburgerIcon from '../assets/hamburgerrr.jpg'
+const Profile = lazy(()=>import("./Navbar/Profile")) ;
 
 const Navbar = () => {
 
     const [isOpen, setIsOpen] = useState(false);
+    const [showProfile,setShowProfile] = useState(false);
+
+
+    const navRef = useRef(null);
+    const profileBtnRef = useRef(null);
+    const profileCardRef = useRef(null);
+
+
+    useEffect(()=>{
+        const handleClickOutside = (event) => {
+            const clickedBtn = profileBtnRef.current?.contains(event.target);
+            const clickedCard = profileCardRef.current?.contains(event.target);
+            if(!clickedBtn && !clickedCard){
+                setShowProfile(false);
+            }
+
+            if(navRef.current && !navRef.current.contains(event.target)){
+                setIsOpen(false);
+            }
+        }
+
+        document.addEventListener('mousedown',handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown',handleClickOutside);
+        }
+    },[])
 
     function toggleMenu(){
         setIsOpen(!isOpen);
     }
 
-    const closeMenu = () => setIsOpen(false);
+    function toggleProfile(){
+        setShowProfile(!showProfile)
+    }
+
+    const closeAll = () => (setIsOpen(false),setShowProfile(false));
 
 
     return (
-        <header className={`main ${isOpen ? 'open' : ''}`}>
+        <header ref={navRef} className={`main ${isOpen ? 'open' : ''}`}>
             
             <button className="menu-btn" onClick={toggleMenu}>
                 <img src={hamburgerIcon} className='image' alt="" />
             </button>
 
 
-            <NavLink to='/about' onClick={closeMenu} className='about'>
+            <NavLink to='/about' onClick={closeAll} className='about'>
                 <p>ABOUT</p>
             </NavLink>
-            <NavLink to='/projects' onClick={closeMenu} className='projects'>
+            <NavLink to='/projects' onClick={closeAll} className='projects'>
                 <p>PROJECTS</p>
             </NavLink>
-            <NavLink to='/skills' onClick={closeMenu} className='skills'>
+            <NavLink to='/skills' onClick={closeAll} className='skills'>
                 <p>SKILLS</p>
             </NavLink>
-            <NavLink to='/contact' onClick={closeMenu} className='contact'>
+            <NavLink to='/contact' onClick={closeAll} className='contact'>
                 <p>CONTACT</p>
             </NavLink>
-            <NavLink to='/profile' onClick={closeMenu} className='profile'>
-                <p>PROFILE</p>
-            </NavLink>
-
             
-            {/* <About />
-            <Projects />
-            <Skills />
-            <Contact />
-            <Profile /> */}
+            
+            <button ref={profileBtnRef} type="button" onClick={toggleProfile} className='profile profile-btn'>
+                <p>PROFILE <ChevronDown size={24} /></p>
+            </button>
+
+            {showProfile && (
+                <Suspense fallback={<div></div>}>
+                <Profile ref={profileCardRef}/>
+                </Suspense>
+            )}
         </header>
     )
 }

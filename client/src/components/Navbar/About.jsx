@@ -2,7 +2,7 @@
 const About = () => {
 
     return (
-        <section className='abt'>
+        <section className='abtCard'>
             <p>ABOUT</p>
         </section>
     )
