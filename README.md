@@ -9,6 +9,7 @@
 
 <h3>npm install axios</h3>
 <h3>npm install react-router</h3> 
+<h3>npm install lucide-react</h3> 
 
 <h2>Backend additional Libraries ==></h2>
 
