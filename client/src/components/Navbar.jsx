@@ -64,21 +64,21 @@ const Navbar = () => {
 
 
             <NavLink to='/about' onClick={closeAll} className='about'>
-                <p>ABOUT</p>
+                <p>About</p>
             </NavLink>
             <NavLink to='/projects' onClick={closeAll} className='projects'>
-                <p>PROJECTS</p>
+                <p>Projects</p>
             </NavLink>
             <NavLink to='/skills' onClick={closeAll} className='skills'>
-                <p>SKILLS</p>
+                <p>Skills</p>
             </NavLink>
             <NavLink to='/contact' onClick={closeAll} className='contact'>
-                <p>CONTACT</p>
+                <p>Contact</p>
             </NavLink>
             
             
             <button ref={profileBtnRef} type="button" onClick={toggleProfile} className='profile profile-btn'>
-                <p>PROFILE <ChevronDown size={24} /></p>
+                <p>Profile <ChevronDown size={24} /></p>
             </button>
             {showProfile && (
                 <Suspense fallback={<div style={{

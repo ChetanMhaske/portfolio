@@ -1,6 +1,6 @@
 import { Download,Link,MessageSquarePlus } from 'lucide-react';
 // import { FaGithub } from 'react-icons/fa';
-import profile from '../../assets/Profile.jpg'
+import profile from '../../assets/Chetan.png'
 
 import '../CSS/About.css'
 // import { useEffect } from 'react';
