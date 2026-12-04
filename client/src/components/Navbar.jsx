@@ -1,12 +1,14 @@
 import { Suspense, useState, useRef, lazy, useEffect } from 'react'
 import { NavLink } from 'react-router'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown,Loader2  } from 'lucide-react'
 
 // import About from './Navbar/About'
 // import Contact from './Navbar/Contact'
 // import Projects from './Navbar/Projects'
 // import Profile from './Navbar/Profile'
 // import Skills from './Navbar/Skills'
+
+
 
 import './CSS/Navbar.css'
 import hamburgerIcon from '../assets/hamburgerrr.jpg'
@@ -54,7 +56,7 @@ const Navbar = () => {
 
 
     return (
-        <header ref={navRef} className={`main ${isOpen ? 'open' : ''}`}>
+        <nav ref={navRef} className={`main ${isOpen ? 'open' : ''}`}>
             
             <button className="menu-btn" onClick={toggleMenu}>
                 <img src={hamburgerIcon} className='image' alt="" />
@@ -78,13 +80,15 @@ const Navbar = () => {
             <button ref={profileBtnRef} type="button" onClick={toggleProfile} className='profile profile-btn'>
                 <p>PROFILE <ChevronDown size={24} /></p>
             </button>
-
             {showProfile && (
-                <Suspense fallback={<div></div>}>
-                <Profile ref={profileCardRef}/>
+                <Suspense fallback={<div style={{
+                    marginRight:"1rem"
+                }}><Loader2 size={24}/></div>}>
+                    <Profile ref={profileCardRef}/>
                 </Suspense>
             )}
-        </header>
+
+        </nav>
     )
 }
 

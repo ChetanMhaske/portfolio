@@ -56,9 +56,20 @@ h3{
     margin-left: auto;
 }
 
+.linkedin {
+    padding: 1rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.linkedin:hover{
+    cursor: pointer;
+    background-color: #26272b;
+    color: #e8890c;
+}
 
 
-@media (max-width:860px){
+@media (max-width:1040px){
     .profileCard{
         width: 50%;
         margin-left: 22rem;
@@ -67,7 +78,7 @@ h3{
 }
 @media (max-width:670px){
     .profileCard{
-        width: 90%;
+        width: 100%;
         margin-left: 8rem;
     }
     .profileCard img {
