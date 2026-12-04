@@ -1,9 +1,9 @@
 import { Download,Link,MessageSquarePlus } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
+// import { FaGithub } from 'react-icons/fa';
 import profile from '../../assets/Profile.jpg'
 
 import '../CSS/About.css'
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 const About = () => {
 
     function handleResume(){

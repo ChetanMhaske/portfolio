@@ -4,7 +4,7 @@ const Contact = () => {
 
     return (
         <section className='contact'>
-            <p>CONTACT</p>
+            <p>Contact Not Working Right Now</p>
         </section>
     )
 }

@@ -3,7 +3,7 @@ const Projects = () => {
 
     return (
         <section className="projects">
-            <p>PROJECTS</p>
+            <p>PROJECTS Not Working Right Now</p>
         </section>
     )
 }

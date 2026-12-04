@@ -4,7 +4,7 @@ const Skills = () => {
 
     return (
         <section className="skills">
-            <p>SKILLS</p>
+            <p>SKILLS Not Working Right Now</p>
         </section>
     )
 }
