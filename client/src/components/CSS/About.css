@@ -172,10 +172,17 @@
 }
 
 .proj-built .intern h4,
-.proj-built .intern h3 {
-  margin: 0;
-  text-align: center;
-  display: flex;
+.proj-built .intern .nm {
+    color: #e8890c;
+    margin: 0;
+    text-align: center;
+    display: flex;
+}
+.proj-built .intern .nm {
+    font-weight: 600;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
 }
 .proj-built p{
     text-align: center;
@@ -196,6 +203,14 @@
 
 
 
+/* h3 bug cause by Profile */
+.do-card .h{
+    color: #f2efe9;
+    font-weight: 600;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+}
 
 
 

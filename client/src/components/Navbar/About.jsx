@@ -57,7 +57,7 @@ const About = () => {
                 </div>
                 <div className='proj-built'>
                     <div className='intern'>
-                        <h3 className='nm'>Leaplooms Technologies</h3>
+                        <p className='nm'>Leaplooms Technologies</p>
                         <h4 className='dt'>Part Time Full Stack Developer</h4>
                         <h4 className='dt'>Sep/15-Dec/15 (2026)</h4>
                     </div>
@@ -67,9 +67,9 @@ const About = () => {
                 <div className='proj-built'>
                     <div>
                         <div className='intern'>
-                        <h3 className='nm'>URSPLIT <Link className='ursplit' onClick={()=>{
+                        <p className='nm'>URSPLIT <Link className='ursplit' onClick={()=>{
                             window.open('https://play.google.com/store/apps/dev?id=5994933784994920733','_blank','noopener,noreferrer')
-                        }} size={20}/></h3>
+                        }} size={20}/></p>
                         <h4 className='dt'>Android App Developer</h4>
                         <h4 className='dt'>since 2024</h4>
                     </div>
@@ -95,14 +95,14 @@ const About = () => {
                         </p>
                         <p>
                             I eventually transitioned into full-stack web development, building responsive
-                            React, Node.js, Express, and MongoDB applications—such as QuizNova—while
+                            React, Node.js, Express, and MongoDB applications—such as Nexpay | Fintech Dashboard
                             gaining hands-on experience through internships and projects.
                         </p>
                     </div>
 
                     <div className='story-meta'>
                         <p><span>Location:</span> Pune, India</p>
-                        <p><span>Email:</span> chetan.mhaske@example.com</p>
+                        <p><span>Email:</span> chetanmhaske451@gmail.com</p>
                         <p><span>Status:</span> Open to work</p>
                         <p><span>Languages:</span> English, Marathi, Hindi</p>
                     </div>
@@ -121,19 +121,19 @@ const About = () => {
                 <div className='what-i-do-grid'>
                     <div className='do-card'>
                         <div className='do-icon'></div>
-                        <h3>Frontend</h3>
+                        <p className='h'>Frontend</p>
                         <p>React, responsive layouts and clean, accessible interfaces.</p>
                     </div>
 
                     <div className='do-card'>
                         <div className='do-icon'></div>
-                        <h3>Backend</h3>
+                        <p className='h'>Backend</p>
                         <p>Node, Express and REST APIs with authentication.</p>
                     </div>
 
                     <div className='do-card'>
                         <div className='do-icon'></div>
-                        <h3>Database</h3>
+                        <p className='h'>Database</p>
                         <p>MongoDB schemas, queries and data modelling.</p>
                     </div>
                 </div>
@@ -213,20 +213,20 @@ const About = () => {
                 <div className='what-i-do-grid'>
                     <div className='do-card'>
                         <div className='do-icon'></div>
-                        <h3>Android & Play Console</h3>
+                        <p className='h'>Android & Play Console</p>
                         <p>Building and publishing Android apps with Java, Firebase, and API integrations.</p>
                     </div>
 
                     <div className='do-card'>
                         <div className='do-icon'></div>
-                        <h3>Problem Solving & DSA</h3>
+                        <p className='h'>Problem Solving & DSA</p>
                         <p>Practicing Data Structures and Algorithms in Java and JavaScript across coding platforms.</p>
                     </div>
 
                     <div className='do-card'>
                         <div className='do-icon'></div>
-                        <h3>Next Goal</h3>
-                        <p>Deepening flow of middleware-routes-controller, And improve backend with express...</p>
+                        <p className='h'>Next Goal</p>
+                        <p>Deepening flow of middleware-routes-controller, And improve backend is the main goal...</p>
                     </div>
                 </div>
             </div>
