@@ -1,6 +1,6 @@
 .profileCard{
-    background-color: rgb(26, 26, 32);
-    color: aliceblue;
+    background-color: rgba(26, 26, 26, 0.72);
+    color: e8890c;
     
     padding: 0;
     margin: 0;
@@ -8,7 +8,7 @@
 
     margin-left: 72%;
 
-    border: 2px solid rgb(136, 135, 135);
+    border: 2px solid #5a5958;
     border-radius: 0.6rem;
 
 
@@ -36,7 +36,7 @@
 }
 
 .p-tag{
-    border: 1px solid gray;
+    border: 1px solid #5a5958;
     margin: 0 1rem 0 1rem;
 }
 

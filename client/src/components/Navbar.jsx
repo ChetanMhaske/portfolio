@@ -11,7 +11,7 @@ import { ChevronDown,Loader2  } from 'lucide-react'
 
 
 import './CSS/Navbar.css'
-import hamburgerIcon from '../assets/hamburgerrr.jpg'
+import hamburgerIcon from '../assets/hamburger.png'
 const Profile = lazy(()=>import("./Navbar/Profile")) ;
 
 const Navbar = () => {
@@ -83,7 +83,7 @@ const Navbar = () => {
             {showProfile && (
                 <Suspense fallback={<div style={{
                     marginRight:"1rem"
-                }}><Loader2 size={24}/></div>}>
+                }}><Loader2 color='#e8890c' size={24}/></div>}>
                     <Profile ref={profileCardRef}/>
                 </Suspense>
             )}

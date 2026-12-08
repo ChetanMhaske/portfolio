@@ -1,7 +1,6 @@
 import { Download,Link,MessageSquarePlus } from 'lucide-react';
 // import { FaGithub } from 'react-icons/fa';
 import profile from '../../assets/Chetan.png'
-import reactLogo from '../../assets/react.png'
 
 import '../CSS/About.css'
 // import { useEffect } from 'react';
@@ -190,15 +189,15 @@ const About = () => {
                     <div className='story-line'></div>
                 </div>
 
-                <div className='tech-snapshot-list'>
-                    <span className='tech-pill'>JavaScript</span>
-                    <span className='tech-pill'>React</span>
-                    <span className='tech-pill'>Node.js</span>
-                    <span className='tech-pill'>Express</span>
-                    <span className='tech-pill'>MongoDB</span>
-                    <span className='tech-pill'>Java</span>
-                    <span className='tech-pill'>Git</span>
-                    <span className='tech-pill'>Postman</span>
+                <div className='filter-bar'>
+                    <span className='filter'>JavaScript</span>
+                    <span className='filter'>React</span>
+                    <span className='filter'>Node.js</span>
+                    <span className='filter'>Express</span>
+                    <span className='filter'>MongoDB</span>
+                    <span className='filter'>Java</span>
+                    <span className='filter'>Git</span>
+                    <span className='filter'>Postman</span>
                 </div>
             </div>
 

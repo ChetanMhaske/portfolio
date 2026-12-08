@@ -5,8 +5,8 @@
 
     height: 4rem;
 
-    background-color: #1A1A1A;
-    color: #e8890c;
+    background-color: rgba(26, 26, 26, 0.72);
+    color: #f2efe9;
     border-radius: 0.9rem;
 
     justify-content: flex-start;
@@ -110,6 +110,7 @@
 /* Mobile */
 @media (max-width: 670px) {
     .main{
+        background-color: rgba(26, 26, 26, 0.82);
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
