@@ -1,25 +1,7 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import '../CSS/Projects.css'
-import { useState } from 'react';
-
-
-
-
-
-const PROJECTS_DATA = [
-  {
-    id: 1,
-    featured: true,
-    category: 'Full Stack',
-    title: 'QuizNova',
-    description:
-      'A full-stack MERN quiz application with a responsive React interface, an Express and Node.js API, and MongoDB for data.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
-    liveUrl: '#',
-    githubUrl: '#',
-    screenshot: '', // Add imported image path when ready
-  },
-];
-
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 
 
 
@@ -28,6 +10,38 @@ const PROJECTS_DATA = [
 
 
 const Projects = () => {
+
+    const [projects,setProjects] = useState([]);
+
+    const [loading,setLoading] = useState(true);
+    const [error,setError] = useState(null);
+
+
+
+    // section 4
+    useEffect(()=>{
+        setLoading(true);
+        setError(null);
+        async function accessData() {
+            try{
+                const res = await axios.get('http://localhost:3000/api/projects');
+                const data = res.data.data;
+                setProjects(data);
+            }catch(e){
+                setError(e.message);
+            }finally{
+                setLoading(false);
+            }
+        }
+        accessData();
+    },[]);
+
+
+    
+
+    if(loading) return <h1 style={{color:"#f2efe9"}}>Fetching Data from Server...</h1>;
+    if(error) return <h1 style={{color:"#f2efe9"}}>{error}</h1>
+
 
     return (
         <section className="projs">
@@ -53,6 +67,7 @@ const Projects = () => {
 
 
             {/* Section 3 */}
+            {/* Main Project */}
             <div className="projects-sec">
                 <div className="projects-ss">
                     <span>[Project screenshot]</span>
@@ -83,6 +98,83 @@ const Projects = () => {
                         </button>
                     </div>
                 </div>
+            </div>
+
+
+
+            {/* section 4 */}
+            {/* Other Projects */}
+            <div className='side-proj'>
+
+                {
+                    projects.map(data => (
+                        <div className='proj-sec' key={data.id}>
+                            <div >
+                                {
+                                    data.screenshot ? (
+                                        <img className='projects-ss' src={data.screenshot} alt={data.title}/>
+                                    ):(
+                                        <span className='projects-ss'>[Project screenshot]</span>
+                                    )
+                                }
+                            </div>
+                            
+                            <div className='project-details'>
+                                <p className="project-head">{data.tag}</p>
+                                
+                                <h1>{data.title}</h1>
+
+                                <div className="project-desc">
+                                    {data.description}
+                                </div>
+
+                                <div className="filter-bar">
+                                    {
+                                        data.tech.map(title => (
+                                            <span key={Math.random()} className='filter'>
+                                                {title}
+                                            </span>
+                                        ))
+                                    }
+                                </div>
+
+                                <div className="project-actions">
+                                    <button type="button" className="btn-live-demo" onClick={()=>{
+                                        if(data.liveUrl && data.liveUrl !== "#"){
+                                            window.open(data.liveUrl,'_blank', 'noopener,noreferrer');
+                                        }
+                                    }}>
+                                        Live Demo
+                                    </button>
+                                    <button type="button" className="btn-github" onClick={()=>{
+                                        if(data.githubUrl && data.githubUrl !== "#"){
+                                            window.open(data.githubUrl,'_blank', 'noopener,noreferrer');
+                                        }
+                                    }}>
+                                        GitHub
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+
+
+            {/* section 5 */}
+            {/* More on GitHub */}
+            <div className="extra">
+                <h2>Want to see more?</h2>
+                <p>More code and experiments are on my GitHub.</p>
+                <button
+                    type="button"
+                    className="github"
+                    onClick={() => {
+                        window.open('https://github.com/ChetanMhaske', '_blank', 'noopener,noreferrer');
+                    }}
+                >
+                    Visit GitHub →
+                </button>
             </div>
         </section>
     )

@@ -72,7 +72,7 @@
 /* Section 3 */
 .projects-sec{
     background-color: #1f1e1e;
-    padding: 1rem;
+    padding: 1.5rem;
     border-radius: 0.5rem;
     border: 1px solid #e8890c;
 
@@ -86,8 +86,8 @@
     border: 1px dashed #e8890c;
     border-radius: 0.5rem;
 
-    width: 517px;
-    height: 300px;
+    width: 717px;
+    height: 400px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -162,6 +162,76 @@
 
 
 
+/* section 4 */
+.side-proj{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+.proj-sec {
+    background-color: #1f1e1e;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #4a3925;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.side-proj .projects-ss {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    box-sizing: border-box;
+}
+
+
+
+.extra{
+    width: 100%;
+    background-color: #1f1e1e;
+    border: 1px solid #4a3925;
+    border-radius: 0.75rem;
+    padding: 3rem 2rem;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.65rem;
+}
+.extra h2{
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    color: #f2efe9;
+}
+.extra p{
+    margin: 0 0 0.5rem 0;
+    font-size: 0.95rem;
+    color: #b8b3aa;
+}
+.github{
+    background-color: #e8890c;
+    color: #141312;
+    border: 1px solid #e8890c;
+    border-radius: 6px;
+    padding: 0.7rem 1.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.github:hover{
+    background-color: #1f1e1e;
+    color: #e8890c;
+}
+
 @media (max-width:1000px){
     .nl{display: none;}
 
@@ -169,11 +239,21 @@
     /* section 3 */
     .projects-sec{
         flex-direction: column;
+        align-items: center;
     }
-    .projects-ss{
 
+    .projects-ss{
+        width: 100%;
+        height: 300px;
+    }
+
+
+    .side-proj {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
 @media (max-width:670px){
     .projs{
         justify-content: center;
@@ -220,5 +300,33 @@
         width: 100%;
         max-width: 282px;
         height: 300px;
+    }
+
+
+
+    /* section 4 */
+    .side-proj {
+        grid-template-columns: 1fr;
+    }
+
+    .side-proj .projects-ss {
+        max-width: 100%;
+        height: 180px;
+    }
+
+
+
+    /* section 5 */
+    .extra {
+        padding: 2.25rem 1.25rem;
+    }
+
+    .extra h2 {
+        font-size: 1.45rem;
+    }
+
+    .github {
+        width: 100%;
+        max-width: 240px;
     }
 }
