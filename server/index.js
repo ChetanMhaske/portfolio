@@ -100,3 +100,6 @@ app.get("/api/projects",(req,res)=>{
 })
 
 
+
+
+export default app;
