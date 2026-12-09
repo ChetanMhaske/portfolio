@@ -5,7 +5,6 @@ import axios from 'axios';
 
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-console.log(API_URL);
 
 
 const Projects = () => {
@@ -14,6 +13,10 @@ const Projects = () => {
 
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState(null);
+
+    // filtering
+    const [state,setState] = useState("");
+    let [precisedData,setPrecisedData] = useState([]);
 
 
 
@@ -35,8 +38,27 @@ const Projects = () => {
         accessData();
     },[]);
 
-
-    
+    useEffect(()=>{
+        setPrecisedData(projects)
+        if(state == "All"){
+            setPrecisedData(projects);
+        }
+        else if(state == "Full Stack"){
+            setPrecisedData(projects.filter(data => {
+                return data.category == "Full Stack";
+            }))
+        }
+        else if(state == "Android"){
+            setPrecisedData(projects.filter(data => {
+                return data.category == "Android";
+            }))
+        }
+        else if(state == "Frontend"){
+            setPrecisedData(projects.filter(data => {
+                return data.category == "Frontend";
+            }))
+        }
+    },[projects, state])
 
     if(loading) return <h1 style={{color:"#f2efe9"}}>Fetching Data from Server...</h1>;
     if(error) return <h1 style={{color:"#f2efe9"}}>{error + ": Problem in fetching from backend"}</h1>
@@ -57,17 +79,17 @@ const Projects = () => {
 
             {/* Section 2 */}
             <div className='filter-bar'>
-                <p className='filter'>All</p>
-                <p className='filter'>Full Stack</p>
-                <p className='filter'>Android</p>
-                <p className='filter'>Frontend</p>
+                <p className='filter' onClick={(e)=>setState("ALL")}>All</p>
+                <p className='filter' onClick={(e)=>setState("Full Stack")}>Full Stack</p>
+                <p className='filter' onClick={(e)=>setState("Android")}>Android</p>
+                <p className='filter' onClick={(e)=>setState("Frontend")}>Frontend</p>
             </div>
             
 
 
             {/* Section 3 */}
             {/* Main Project */}
-            <div className="projects-sec">
+            {/* <div className="projects-sec">
                 <div className="projects-ss">
                     <span>[Project screenshot]</span>
                 </div>
@@ -97,7 +119,7 @@ const Projects = () => {
                         </button>
                     </div>
                 </div>
-            </div>
+            </div> */}
 
 
 
@@ -106,7 +128,7 @@ const Projects = () => {
             <div className='side-proj'>
 
                 {
-                    projects.map(data => (
+                    precisedData.map(data => (
                         <div className='proj-sec' key={data.id}>
                             <div >
                                 {
@@ -163,7 +185,7 @@ const Projects = () => {
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </div> 
                     ))
                 }
             </div>
