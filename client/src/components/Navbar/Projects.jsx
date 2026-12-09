@@ -40,7 +40,7 @@ const Projects = () => {
     
 
     if(loading) return <h1 style={{color:"#f2efe9"}}>Fetching Data from Server...</h1>;
-    if(error) return <h1 style={{color:"#f2efe9"}}>{error}</h1>
+    if(error) return <h1 style={{color:"#f2efe9"}}>{error + ": Problem in fetching from backend"}</h1>
 
 
     return (
