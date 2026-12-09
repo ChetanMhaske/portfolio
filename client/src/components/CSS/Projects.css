@@ -65,39 +65,7 @@
 
 
 
-@media (max-width:1000px){
-    .nl{display: none;}
-}
-@media (max-width:670px){
-    .projs{
-        justify-content: center;
-        align-items: center;
-        
-        margin: 3rem 2rem;
-    }
 
-
-
-    /* Section 1 */
-    .nl{
-        display: none;
-    }
-
-
-
-
-    /* Section 2 */
-    .filter-bar{
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .filter{
-        margin: 0;
-        padding: 0.4rem 0.9rem;
-        font-size: 0.85rem;
-    }
-}
 
 
 
@@ -189,4 +157,68 @@
 .btn-github:hover{
     background-color: #1f1e1e;
     color: #e8890c;
+}
+
+
+
+
+@media (max-width:1000px){
+    .nl{display: none;}
+
+
+    /* section 3 */
+    .projects-sec{
+        flex-direction: column;
+    }
+    .projects-ss{
+
+    }
+}
+@media (max-width:670px){
+    .projs{
+        justify-content: center;
+        align-items: center;
+        
+        margin: 3rem 2rem;
+    }
+
+
+
+    /* Section 1 */
+    .nl{
+        display: none;
+    }
+
+
+
+
+    /* Section 2 */
+    .filter-bar{
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .filter{
+        margin: 0;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+
+
+
+
+
+
+    /* section 3 */
+    .projects-sec{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .projects-ss{
+        width: 100%;
+        max-width: 282px;
+        height: 300px;
+    }
 }

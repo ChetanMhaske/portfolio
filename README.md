@@ -14,6 +14,7 @@
 <h2>Backend additional Libraries ==></h2>
 
 <h3>npm install express</h3>
+<h3>npm install cors</h3>
 <h3>npm install nodemon</h3>
 
 
