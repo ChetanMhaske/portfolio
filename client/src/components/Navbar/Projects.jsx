@@ -111,7 +111,16 @@ const Projects = () => {
                             <div >
                                 {
                                     data.screenshot ? (
-                                        <img className='projects-ss' src={data.screenshot} alt={data.title}/>
+                                        <img className='projects-ss' src={data.screenshot} alt={data.title} style={{ cursor: 'pointer', objectFit: 'contain' }}
+                                            onClick={(e) => {
+                                                const img = e.currentTarget;
+                                                if (img.requestFullscreen) {
+                                                img.requestFullscreen().catch(() => {});
+                                                } else if (img.webkitRequestFullscreen) {
+                                                img.webkitRequestFullscreen();
+                                                }
+                                            }
+                                        }/>
                                     ):(
                                         <span className='projects-ss'>[Project screenshot]</span>
                                     )
