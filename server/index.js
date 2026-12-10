@@ -14,7 +14,7 @@ app.listen(PORT,()=>{
     console.log(`Server is live on port: ${PORT}`)
 })
 
-//#region //*============== Data =================
+//#region //*============== Projects Data =================
 
 const PROJECTS_DATA = [
     {
@@ -90,15 +90,77 @@ const MAIN_PROJECT_DATA = [
 ];
 //#endregion //*============== Data =================
 
-
+//#region //*============== Skills Data =================
+const SKILLS_DATA = [
+  {
+    id: 1,
+    title: 'Frontend',
+    description: 'Responsive, accessible interfaces built with React.',
+    skills: ['HTML', 'CSS', 'JavaScript', 'React'],
+  },
+  {
+    id: 2,
+    title: 'Backend',
+    description: 'APIs and authentication with Node and Express.',
+    skills: ['Node.js', 'Express', 'REST APIs', 'Auth'],
+  },
+  {
+    id: 3,
+    title: 'Database',
+    description: 'Data modelling, queries and storage.',
+    skills: ['MongoDB'],
+  },
+  {
+    id: 4,
+    title: 'Android',
+    description: 'Apps built in Java and published on Google Play.',
+    skills: ['Java', 'Android', 'Firebase', 'Play Console'],
+  },
+  {
+    id: 5,
+    title: 'Tools & Testing',
+    description: 'Version control, API testing and automated browser tests.',
+    skills: ['Git', 'Postman', 'Playwright'],
+  },
+  {
+    id: 6,
+    title: 'Problem Solving',
+    description: 'Data structures and algorithms practised on coding platforms.',
+    skills: ['DSA', 'Java', 'JavaScript'],
+  },
+];
+//#endregion //*============== Skills Data =================
 
 app.get("/api/projects",(req,res)=>{
-    res.status(200).json({
-        success:true,
-        data:PROJECTS_DATA,
-    })
+    try{
+        res.status(200).json({
+            success:true,
+            data:PROJECTS_DATA,
+        })
+    }catch(e){
+        res.status(500).json({
+            success:false,
+            message:e.message
+        })
+    }
 })
 
+
+
+
+app.get("/api/skills",(req,res)=>{
+    try{
+        res.status(200).json({
+            success:true,
+            data:SKILLS_DATA
+        })
+    }catch(e){
+        res.status(500).json({
+            success:false,
+            message:e.message,
+        })
+    }
+})
 
 
 
