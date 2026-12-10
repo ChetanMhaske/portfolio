@@ -12,22 +12,19 @@ const Skills = () => {
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState(null);
     useEffect(()=>{
-        setLoading(true);
-        setError(null);
         async function fetchData() {
+            setLoading(true);
+            setError(null);
             try{
                 const res = await axios.get(`${API_URL}/api/skills`);
                 const data = res.data.data;
                 setSkills(data);
-                console.log(skills)
             }catch(e){
                 setError(e.message);
             }finally{
                 setLoading(false);
             }
         }
-
-
         fetchData();
     },[]);
 
@@ -44,7 +41,24 @@ const Skills = () => {
                 <span className='desc'>The tools and technologies I used to build full-stack web and android<br className='nl'/> applications, grouped by what they're for.</span>
             </div>
 
-
+            {/* Section 2 */}
+            {
+                skills.map((data)=>
+                    <div key={data.id} className='skills-card'>
+                        <p className='boxs'></p>
+                        <h1>{data.title}</h1>
+                        <p>{data.description}</p>
+                        <div className='filter-bar'>
+                            {
+                                data.skills.map((tech)=>{
+                                    return <p className='filter' key={Math.random()}>{tech}</p>
+                                })
+                            }
+                        </div>
+                    </div>
+                
+                )
+            }
 
         </section>
     )
