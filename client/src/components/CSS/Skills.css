@@ -1,0 +1,58 @@
+.sk{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    
+    padding: 0;
+    margin: 5rem 8rem;
+    box-sizing: border-box;
+    color: #f2efe9;
+}
+
+
+
+
+/* Section 1 */
+.theory{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.theory p{
+    margin: 0;
+    color: #e8890c;
+    text-align: justify;
+}
+.desc{
+    color: #f2efe9;
+}
+.theory h1{
+    margin: 0;
+    font-size: 56px;
+}
+
+
+
+@media (max-width:1000px){
+    .nl{display: none;}
+}
+
+
+
+
+
+@media (max-width:670px){
+    .sk{
+        justify-content: center;
+        align-items: center;
+        
+        margin: 3rem 2rem;
+    }
+
+
+
+    /* Section 1 */
+    .nl{
+        display: none;
+    }
+}

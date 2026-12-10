@@ -38,6 +38,8 @@ const Projects = () => {
         accessData();
     },[]);
 
+
+    // filtering projects
     useEffect(()=>{
         setPrecisedData(projects)
         if(state == "All"){
@@ -79,10 +81,10 @@ const Projects = () => {
 
             {/* Section 2 */}
             <div className='filter-bar'>
-                <p className='filter' onClick={(e)=>setState("ALL")}>All</p>
-                <p className='filter' onClick={(e)=>setState("Full Stack")}>Full Stack</p>
-                <p className='filter' onClick={(e)=>setState("Android")}>Android</p>
-                <p className='filter' onClick={(e)=>setState("Frontend")}>Frontend</p>
+                <p className='filter' onClick={()=>setState("ALL")}>All</p>
+                <p className='filter' onClick={()=>setState("Full Stack")}>Full Stack</p>
+                <p className='filter' onClick={()=>setState("Android")}>Android</p>
+                <p className='filter' onClick={()=>setState("Frontend")}>Frontend</p>
             </div>
             
 
