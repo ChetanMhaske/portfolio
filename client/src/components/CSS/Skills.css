@@ -1,3 +1,6 @@
+
+
+
 .sk{
     display: flex;
     flex-direction: column;
@@ -33,14 +36,22 @@
 
 
 /* section 2 */
+.skills-grid{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+
+    gap: 1.5rem;
+    align-items: stretch;
+}
 .skills-card{
     display: flex;
     flex-direction: column;
 
-    padding: 2rem;
+    padding: 1.5rem;
     border-radius: 0.5rem;
     background-color: #1f1e1e;
-    
+
 }
 .boxs{
     height: 47.2px;
@@ -73,6 +84,28 @@
 }
 
 
+
+
+
+
+.LEARNING{
+    display: flex;
+    gap: 5rem;
+
+    align-items: center;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #1f1e1e;
+}
+.hardcoded p{
+    color: #e8890c;
+}
+.fetched-data{
+    display: flex;
+    height: fit-content;
+    justify-content: center;
+}
+
 @media (max-width:1000px){
     .nl{display: none;}
 }
@@ -94,5 +127,22 @@
     /* Section 1 */
     .nl{
         display: none;
+    }
+
+
+    /* Section 2 */
+    .skills-grid{
+        grid-template-columns: repeat(1,minmax(0,1fr));
+    }
+
+
+    /* section 3 */
+    .LEARNING{
+        flex-direction: column;
+        gap: 0.5rem;
+        
+    }
+    .fetched-data .filter-bar{
+        justify-content: center;
     }
 }

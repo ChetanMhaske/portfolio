@@ -8,6 +8,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const Skills = () => {
 
     const [skills,setSkills] = useState([]);
+    const [learning,setLearning] = useState([]);
 
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState(null);
@@ -19,6 +20,11 @@ const Skills = () => {
                 const res = await axios.get(`${API_URL}/api/skills`);
                 const data = res.data.data;
                 setSkills(data);
+                
+                
+                const res1 = await axios.get(`${API_URL}/api/learning`);
+                const data1 = res1.data.data;
+                setLearning(data1);
             }catch(e){
                 setError(e.message);
             }finally{
@@ -42,23 +48,44 @@ const Skills = () => {
             </div>
 
             {/* Section 2 */}
-            {
-                skills.map((data)=>
-                    <div key={data.id} className='skills-card'>
-                        <p className='boxs'></p>
-                        <h1>{data.title}</h1>
-                        <p>{data.description}</p>
-                        <div className='filter-bar'>
-                            {
-                                data.skills.map((tech)=>{
-                                    return <p className='filter' key={Math.random()}>{tech}</p>
-                                })
-                            }
+            <div className='skills-grid'>
+                {
+                    skills.map((data)=>
+                        <div key={data.id} className='skills-card'>
+                            <p className='boxs'></p>
+                            <h1>{data.title}</h1>
+                            <p>{data.description}</p>
+                            <div className='filter-bar'>
+                                {
+                                    data.skills.map((tech)=>{
+                                        return <p className='filter' key={Math.random()}>{tech}</p>
+                                    })
+                                }
+                            </div>
                         </div>
+                    
+                    )
+                }
+            </div>
+
+
+            {/* section 3 */}
+            <div className='LEARNING'>
+                <div className='hardcoded'>
+                    <p>CURRENTLY LEARNING</p>
+                    <h1>Next on my List</h1>
+                </div>
+
+                <div className='fetched-data'>
+                    <div className='filter-bar'>
+                        {
+                            learning.map((data)=>{
+                                return <p className='filter' key={data}>{data}</p>
+                            })
+                        }
                     </div>
-                
-                )
-            }
+                </div>
+            </div>
 
         </section>
     )
