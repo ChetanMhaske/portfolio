@@ -131,6 +131,22 @@ const SKILLS_DATA = [
 ];
 //#endregion //*============== Skills Data =================
 
+
+//#region //*============== LEARNING DATA =================
+const LEARNING = [
+    "Express",
+    "SQL/PostgreSQL",
+    "MongoDB",
+    "Node.js",
+    "MVC Architecture"
+]
+//#endregion //*============== LEARNING DATA =================
+
+
+
+
+
+
 app.get("/api/projects",(req,res)=>{
     try{
         res.status(200).json({
@@ -158,6 +174,21 @@ app.get("/api/skills",(req,res)=>{
         res.status(500).json({
             success:false,
             message:e.message,
+        })
+    }
+})
+
+
+app.get("/api/learning",(req,res)=>{
+    try{
+        res.status(200).json({
+            success:true,
+            data:LEARNING
+        })
+    }catch(e){
+        res.status(500).json({
+            success:false,
+            message:e.message
         })
     }
 })
