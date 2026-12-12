@@ -143,10 +143,37 @@ const LEARNING = [
 //#endregion //*============== LEARNING DATA =================
 
 
+//#region //*============== Contact Data =================
+const CONTACT_DATA = [
+  {
+    id: 1,
+    label: 'EMAIL',
+    value: '[your@email.com]',
+    href: 'mailto:your@email.com',
+  },
+  {
+    id: 2,
+    label: 'LOCATION',
+    value: 'Pune, India',
+    href: null,
+  },
+  {
+    id: 3,
+    label: 'LINKEDIN',
+    value: '[linkedin.com/in/chetan5]',
+    href: 'https://www.linkedin.com/in/chetan5/',
+  },
+  {
+    id: 4,
+    label: 'GITHUB',
+    value: '[github.com/ChetanMhaske]',
+    href: 'https://github.com/ChetanMhaske',
+  },
+];
+//#endregion //*============== Contact Data =================
 
 
-
-
+//#region //*============== Projects.jsx =================
 app.get("/api/projects",(req,res)=>{
     try{
         res.status(200).json({
@@ -160,10 +187,11 @@ app.get("/api/projects",(req,res)=>{
         })
     }
 })
+//#endregion //*============== Projects.jsx =================
 
 
 
-
+//#region //*============== Skills.jsx =================
 app.get("/api/skills",(req,res)=>{
     try{
         res.status(200).json({
@@ -192,6 +220,25 @@ app.get("/api/learning",(req,res)=>{
         })
     }
 })
+//#endregion //*============== Skills.jsx =================
+
+
+
+//#region //*============== Contact.jsx =================
+app.get("/api/contact",(req,res)=>{
+    try{
+        return res.status(200).json({
+            success:true,
+            data:CONTACT_DATA,
+        })
+    }catch(e){
+        return res.status(500).json({
+            success:false,
+            error: e.message
+        })
+    }
+})
+//#endregion //*============== Contact.jsx =================
 
 
 
