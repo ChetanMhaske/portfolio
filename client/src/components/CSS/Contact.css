@@ -1,0 +1,76 @@
+.contact-details{
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    
+    padding: 0;
+    margin: 5rem 8rem;
+    box-sizing: border-box;
+    color: #f2efe9;
+}
+
+
+.links{
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+.card{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    border-radius: 0.5rem;
+    background-color: #1f1e1e;
+    padding: 1rem;
+}
+.card p{
+    margin: 0;
+}
+.box{
+    height: 47.2px;
+    width: 47.2px;
+    border: 1px solid #e8890c;
+    border-radius: 0.5rem;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e8890c;
+  flex-shrink: 0; /* keeps the dot round even if text wraps */
+}
+.filter {
+    display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: #1f1e1e;
+  border: 1px solid #4a3925;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  color: #cfcbc4;
+}
+
+@media (max-width:1000px){
+    .nl{display: none;}
+}
+
+
+
+
+
+@media (max-width:670px){
+    .contact-details{
+        justify-content: center;
+        align-items: center;
+        
+        margin: 3rem 2rem;
+    }
+
+
+
+    /* Section 1 */
+    .nl{
+        display: none;
+    }
+}

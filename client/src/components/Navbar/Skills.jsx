@@ -39,16 +39,16 @@ const Skills = () => {
     if(error) return <h1 style={{color:"#f2efe9"}}>{error + ": Problem in fetching from backend"}</h1>
 
     return (
-        <section className="sk">
+        <main className="sk">
             {/* Section 1 */}
-            <div className="theory">
+            <section className="theory">
                 <p>What I work with</p>
                 <h1>Skills</h1>
-                <span className='desc'>The tools and technologies I used to build full-stack web and android<br className='nl'/> applications, grouped by what they're for.</span>
-            </div>
+                <span className='nl'>The tools and technologies I used to build full-stack web and android<br className='nl'/> applications, grouped by what they're for.</span>
+            </section>
 
             {/* Section 2 */}
-            <div className='skills-grid'>
+            <section className='skills-grid'>
                 {
                     skills.map((data)=>
                         <div key={data.id} className='skills-card'>
@@ -66,11 +66,11 @@ const Skills = () => {
                     
                     )
                 }
-            </div>
+            </section>
 
 
             {/* section 3 */}
-            <div className='LEARNING'>
+            <section className='LEARNING'>
                 <div className='hardcoded'>
                     <p>CURRENTLY LEARNING</p>
                     <h1>Next on my List</h1>
@@ -85,9 +85,9 @@ const Skills = () => {
                         }
                     </div>
                 </div>
-            </div>
+            </section>
 
-        </section>
+        </main>
     )
 }
 
