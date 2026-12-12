@@ -70,7 +70,26 @@ const Contact = () => {
                     </div>
                 </div>
                 <div className='message'>
+                        <form>
+                            <h1>Send a message</h1>
 
+                            <div className="field">
+                                <label htmlFor="name">Name</label>
+                                <input id="name" type="text" placeholder="Your name" />
+                            </div>
+
+                            <div className="field">
+                                <label htmlFor="email">Email</label>
+                                <input id="email" type="email" placeholder="you@example.com" />
+                            </div>
+
+                            <div className="field field-full">
+                                <label htmlFor="msg">Message</label>
+                                <textarea id="msg" placeholder="Write your message here" />
+                            </div>
+
+                            <button type="submit">Send Message →</button>
+                        </form>
                 </div>
             </section>
         </main>

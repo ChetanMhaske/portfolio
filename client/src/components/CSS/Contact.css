@@ -1,7 +1,7 @@
 .contact-details{
     display: flex;
     flex-direction: column;
-    gap: 5rem;
+    gap: 3.5rem;
     
     padding: 0;
     margin: 5rem 8rem;
@@ -10,10 +10,22 @@
 }
 
 
+.theory p{
+    color: #e8890c;
+}
+.details{
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+.info {
+    min-width: 0;
+}
 .links{
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 1.25rem;
 }
 .card{
     display: flex;
@@ -23,15 +35,26 @@
     border-radius: 0.5rem;
     background-color: #1f1e1e;
     padding: 1rem;
+
+    border: 1px solid #3a3228;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    box-sizing: border-box;
 }
 .card p{
-    margin: 0;
+    margin: 0 0 0.2rem 0;
+    color: #b8b3aa;
+    letter-spacing: 0.04em;
 }
 .box{
     height: 47.2px;
     width: 47.2px;
     border: 1px solid #e8890c;
     border-radius: 0.5rem;
+    flex-shrink: 0;
+}
+.filter {
+    box-sizing: border-box;
 }
 .status-dot {
   width: 8px;
@@ -51,8 +74,124 @@
   color: #cfcbc4;
 }
 
+
+
+
+/* last section */
+.message {
+    width: 100%;
+    background-color: #1f1e1e;
+    border: 1px solid #4a3925;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-sizing: border-box;
+    color: #f2efe9;
+}
+
+.message form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+    min-width: 0;
+}
+
+.message h1 {
+    grid-column: 1 / -1;
+    margin: 0 0 0.25rem 0;
+    font-size: 1.85rem;
+    line-height: 1.2;
+    color: #f2efe9;
+}
+
+.message label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.92rem;
+    color: #f2efe9;
+}
+
+
+.message .field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.message .field-full {
+    grid-column: 1 / -1;
+}
+
+.message input[type="text"],
+.message input[type="email"],
+.message input[type="textarea"],
+.message textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #262525;
+    border: 1px solid #4a3925;
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #f2efe9;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+
+.message input::placeholder,
+.message textarea::placeholder {
+    color: #8f8a82;
+}
+
+
+
+
+.message input:focus,
+.message textarea:focus {
+    border-color: #e8890c;
+    box-shadow: 0 0 0 1px rgba(232, 137, 12, 0.25);
+}
+
+.message textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.message br {
+    display: none;
+}
+
+.message button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 0.35rem;
+    background-color: #e8890c;
+    color: #141312;
+    border: 1px solid #e8890c;
+    border-radius: 0.5rem;
+    padding: 0.8rem 1.45rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.message button:hover {
+    background-color: #1f1e1e;
+    color: #e8890c;
+}
+
+
 @media (max-width:1000px){
     .nl{display: none;}
+
+
+    .details {
+        grid-template-columns: 1fr;
+    }
 }
 
 
@@ -65,6 +204,8 @@
         align-items: center;
         
         margin: 3rem 2rem;
+
+        gap: 2.5rem;
     }
 
 
@@ -72,5 +213,19 @@
     /* Section 1 */
     .nl{
         display: none;
+    }
+
+
+    /* last section */
+    .message {
+        padding: 1.35rem;
+    }
+
+    .message form {
+        grid-template-columns: 1fr;
+    }
+
+    .message button {
+        width: 100%;
     }
 }
