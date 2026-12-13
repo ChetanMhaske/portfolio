@@ -38,6 +38,8 @@ const Contact = () => {
         fetchContact()
     },[])
 
+    if(loading) return <h1 style={{color:"#f2efe9"}}>Fetching Data from Server...</h1>;
+    if(error) return <h1 style={{color:"#f2efe9"}}>{error + ": Problem in fetching from backend"}</h1>
     return (
         <main className='contact-details'>
             {/* Section 1 */}
@@ -81,6 +83,11 @@ const Contact = () => {
                             <div className="field">
                                 <label htmlFor="email">Email</label>
                                 <input id="email" type="email" placeholder="you@example.com" />
+                            </div>
+
+                            <div className="field">
+                                <label htmlFor="subject">Subject</label>
+                                <input id="subject" type="text" placeholder="What is this about" />
                             </div>
 
                             <div className="field field-full">
