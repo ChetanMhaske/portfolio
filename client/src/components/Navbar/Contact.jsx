@@ -56,6 +56,12 @@ const Contact = () => {
             if(res.data.success){
                 alert(res.data.message);
             }
+            setFormData({ 
+                name: '',
+                email: '',
+                subject: '',
+                msg: '',
+             });
         }catch(e){
             setError(e.message);
         }
