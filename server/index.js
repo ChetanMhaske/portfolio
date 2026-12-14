@@ -4,6 +4,7 @@ import cors from 'cors';
 
 const app = express();
 
+app.use(express.json());
 app.use(cors());
 
 const PORT = 3000;
@@ -148,7 +149,7 @@ const CONTACT_DATA = [
   {
     id: 1,
     label: 'EMAIL',
-    value: '[your@email.com]',
+    value: '[chetanmhaske451@email.com]',
     href: 'mailto:your@email.com',
   },
   {
@@ -240,6 +241,26 @@ app.get("/api/contact",(req,res)=>{
 })
 //#endregion //*============== Contact.jsx =================
 
+
+
+//#region //*============== Send Email POST Request =================
+app.post('/api/email',(req,res)=>{
+    
+    try{
+        const {name,email,subject,msg} = req.body;
+        console.log('Data Received From Client: ',{name,email,subject,msg})
+        res.status(200).json({
+            success:true,
+            message:"Mail Sent Successfully!"
+        })
+    }catch(e){
+        res.status(500).json({
+            success:false,
+            error:e.message
+        })
+    }
+})
+//#endregion //*============== Send Email POST Request =================
 
 
 export default app;
